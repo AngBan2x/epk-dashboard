@@ -53,7 +53,7 @@ completo está en `.opencode/plans/P17-P25-pressplay.md`.
 | **P21** | [`PHASE_P21.md`](./PHASE_P21.md) | **completada (con deuda)** | **El pipeline: un gate, dos destinos, deploy por tags.** La CI **ya se ejecuta** (antes: 0 ejecuciones verdes en todo el historial). Deploy a producción restaurado tras 13 días roto (engines.node). Pendientes: P21.1 (gate único `pnpm gate`), P21.4 (deploy por tags), P21.5 (scripts/danger/), P21.8 (migración de una ruta a getTursoClientSync) |
 | **P22** | [`PHASE_P22.md`](./PHASE_P22.md) | **implementada** | **Los modelos que existen.** 4 subagentes apuntaban a un modelo retirado del catálogo. Hecha en `974d8d1`; queda **P22.5**, que es el topping up de OpenRouter y hace la persona |
 | **P23** | [`PHASE_P23.md`](./PHASE_P23.md) | pendiente | La calidad que se nota |
-| **P24** | [`PHASE_P24.md`](./PHASE_P24.md) | pendiente | La documentación que se puede leer |
+| **P24** | [`PHASE_P24.md`](./PHASE_P24.md) | completada | La documentación que se puede leer |
 | **P25** | [`PHASE_P25.md`](./PHASE_P25.md) | pendiente | Cerrar la frontera social |
 
 ## Numeración: qué está ocupado y por qué

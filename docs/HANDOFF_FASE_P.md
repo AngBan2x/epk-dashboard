@@ -1,5 +1,13 @@
 # HANDOFF — sesión del 2026-10-03
 
+> **Nota de vigencia (noviembre 2026):** las cifras de tests de este handoff
+> (**1146/1146 → 1170/1170**, octubre de 2026) pertenecen a su sesión de origen y
+> se conservan a propósito como registro histórico. La cifra actual de la suite es
+> **1888 tests en 96 archivos (medido en `913fd36`)**, registrada en `AGENTS.md`
+> (§Comandos) y `README.md` (§Quality Gates). El bloque de arranque de la sección 1
+> usa la cifra actual; el resto del texto se lee como fue en su fecha. Véase
+> `docs/PHASE_P24.md`.
+
 **Estado al cerrar esta sesión:** `main` en `a451b4d` + los 3 commits de este
 handoff. **1146/1146 tests** (hoy: **1170/1170**), `tsc` limpio, lint sin avisos, `pnpm build`
 correcto. Producción desplegada y verificada.
@@ -113,7 +121,7 @@ node -v                                  # debe decir v24
 pnpm dev                                 # servidor en :3000
 npx tsc --noEmit                         # debe salir limpio
 npx next lint                            # debe salir sin avisos
-npx vitest run --no-file-parallelism     # 1170/1170, ~70-180 s
+npx vitest run --no-file-parallelism     # 1888/1888 en 96 archivos, ~87-190 s
 ```
 
 **`--no-file-parallelism` NO es opcional.** Sin él el reciclado de workers

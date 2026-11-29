@@ -252,7 +252,7 @@ Todos con **dry-run por defecto**; escriben solo con `--apply`.
 | Check | Resultado |
 |-------|-----------|
 | TypeScript Strict | ✅ 0 errores |
-| Unit Tests | ✅ 1888/1888 en 96 archivos (medido en `a293827`) |
+| Unit Tests | ✅ 1888/1888 en 96 archivos (medido en `913fd36`) |
 | Lint | ✅ 0 errores, 0 warnings |
 | Build | ✅ Success |
 | Dark Mode | ✅ Consistente en todos los modos |
