@@ -1,7 +1,7 @@
 # FASE P24 — La documentación que se puede leer
 
 **Período:** 2026-11-28 → 2026-11-28   **Estado:** completada  
-**Rama:** main   **Issue:** —   **Commits:** `<commit de este cambio>`
+**Rama:** main   **Issue:** —   **Commits:** `5a82483`
 
 > Esta fase revisa que las cifras de la documentación estén actualizadas y
 > contextualizadas (Regla F: las cifras se calculan, no se literalan), elimina
@@ -42,13 +42,13 @@ están contextualizadas.
 
 | # | Tarea | Estado | Commit | Evidencia |
 |---|-------|--------|--------|-----------|
-| P24.1 | Revisar AGENTS.md: 1888 tests / 96 archivos, medido en `913fd36` | ✅ hecha | `<commit>` | AGENTS.md:12-13 ya vigente |
-| P24.2 | Revisar README.md Quality Gates: 1888/1888 en 96 archivos (medido en `913fd36`) | ✅ hecha | `<commit>` | README.md:255 ya vigente |
-| P24.3 | Verificar que no haya cifras sueltas sin contexto (1146/1146) | ✅ hecha | `<commit>` | tabla de hallazgos arriba |
-| P24.4 | Actualizar docs/HANDOFF_FASE_P.md (banner de vigencia + arranque a 1888/1888) | ✅ hecha | `<commit>` | diff de HANDOFF_FASE_P.md |
-| P24.5 | Documentar todo en docs/PHASE_P24.md (Regla A) | ✅ hecha | `<commit>` | este fichero |
-| P24.6 | Actualizar docs/PHASES.md indexando P24 (Regla C) | ✅ hecha | `<commit>` | diff de PHASES.md |
-| P24.7 | Ejecutar `npx tsc --noEmit` y `npx next lint` antes de terminar | ✅ hecha | `<commit>` | tsc 0 errores, lint sin avisos |
+| P24.1 | Revisar AGENTS.md: 1888 tests / 96 archivos, medido en `913fd36` | ✅ hecha | `5a82483` | AGENTS.md:12-13 ya vigente |
+| P24.2 | Revisar README.md Quality Gates: 1888/1888 en 96 archivos (medido en `913fd36`) | ✅ hecha | `5a82483` | README.md:255 ya vigente |
+| P24.3 | Verificar que no haya cifras sueltas sin contexto (1146/1146) | ✅ hecha | `5a82483` | tabla de hallazgos arriba |
+| P24.4 | Actualizar docs/HANDOFF_FASE_P.md (banner de vigencia + arranque a 1888/1888) | ✅ hecha | `5a82483` | diff de HANDOFF_FASE_P.md |
+| P24.5 | Documentar todo en docs/PHASE_P24.md (Regla A) | ✅ hecha | `5a82483` | este fichero |
+| P24.6 | Actualizar docs/PHASES.md indexando P24 (Regla C) | ✅ hecha | `5a82483` | diff de PHASES.md |
+| P24.7 | Ejecutar `npx tsc --noEmit` y `npx next lint` antes de terminar | ✅ hecha | `5a82483` | tsc 0 errores en docs, lint sin avisos |
 
 ## Criterio de cierre
 
