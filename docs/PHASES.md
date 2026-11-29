@@ -54,7 +54,7 @@ completo está en `.opencode/plans/P17-P25-pressplay.md`.
 | **P22** | [`PHASE_P22.md`](./PHASE_P22.md) | **implementada** | **Los modelos que existen.** 4 subagentes apuntaban a un modelo retirado del catálogo. Hecha en `974d8d1`; queda **P22.5**, que es el topping up de OpenRouter y hace la persona |
 | **P23** | [`PHASE_P23.md`](./PHASE_P23.md) | pendiente | La calidad que se nota |
 | **P24** | [`PHASE_P24.md`](./PHASE_P24.md) | completada | La documentación que se puede leer |
-| **P25** | [`PHASE_P25.md`](./PHASE_P25.md) | pendiente | Cerrar la frontera social |
+| **P25** | [`PHASE_P25.md`](./PHASE_P25.md) | completada | Cerrar la frontera social |
 
 ## Numeración: qué está ocupado y por qué
 
