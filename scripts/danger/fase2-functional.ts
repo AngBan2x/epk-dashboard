@@ -11,7 +11,7 @@ if (!APPLY) {
 }
 
 import { chromium } from "@playwright/test";
-import { ARTIST_EMAIL, ARTIST_PASSWORD } from "./lib/credentials";
+import { ARTIST_EMAIL, ARTIST_PASSWORD } from "../lib/credentials";
 
 // Functional test (local dev only): show expand + dossier->artists sync, with cleanup.
 const BASE = "http://localhost:3099";

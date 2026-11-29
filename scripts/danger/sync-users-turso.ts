@@ -13,7 +13,7 @@ if (!APPLY) {
 }
 
 async function main() {
-  const { getTursoClient } = await import("../lib/turso");
+  const { getTursoClient } = await import("../../lib/turso");
   const client = getTursoClient();
   if (!client) {
     console.log("Turso not configured");

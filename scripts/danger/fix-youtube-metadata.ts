@@ -124,7 +124,7 @@ function updateLocalSQLite(track: TrackToUpdate, meta: YouTubeMetadata): boolean
  */
 async function updateTurso(track: TrackToUpdate, meta: YouTubeMetadata): Promise<boolean> {
   try {
-    const { getTursoClient } = await import("../lib/turso");
+    const { getTursoClient } = await import("../../lib/turso");
     const client = getTursoClient();
     if (!client) {
       console.log("  Turso not configured, skipping remote update");

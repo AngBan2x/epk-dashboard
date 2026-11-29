@@ -34,7 +34,7 @@ config({ path: ".env.local" });
 import path from "path";
 import bcrypt from "bcryptjs";
 import { randomUUID } from "crypto";
-import { requireCredentials } from "./lib/credentials";
+import { requireCredentials } from "../lib/credentials";
 
 const TURSO_URL = process.env.TURSO_DATABASE_URL;
 const TURSO_TOKEN = process.env.TURSO_AUTH_TOKEN;
