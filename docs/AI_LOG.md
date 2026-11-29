@@ -23,6 +23,22 @@ proyecto EPK Dashboard Musical.
 Se conserva aquí para que la comprobacion de "no se perdió nada" incluya también
 esas dos líneas, y no solo las 125 secciones.
 
+## P24 · La documentación que se puede leer (2026-11-28)
+
+Revisión de cifras de test en documentación (Regla F: las cifras se calculan,
+no se literalan).
+
+- `AGENTS.md:12-13` y `README.md:255`: 1888 tests / 96 archivos, medido en
+  `913fd36` (antes `a293827`). Test guard
+  `tests/unit/cifras-de-la-documentacion.test.ts`: 14/14.
+- `docs/HANDOFF_FASE_P.md`: banner de vigencia; 1146/1170 son histórico de
+  octubre 2026 y se conservan a propósito; bloque de arranque a 1888/1888.
+- `docs/PHASE_P24.md`: fase documentada con checklist viva (Regla A) y criterio
+  de cierre. `docs/PHASES.md`: P24 indexada como completada (Regla C).
+- Commits: `5a82483` (documentación), `133b426` (relleno de hashes, Regla B).
+- Gates: `next lint` limpio; `tsc --noEmit` con errores preexistentes en
+  `scripts/danger/*` (no tocados por P24).
+
 ## `docs/ai-log/01-f0-f9.md`
 
 **F0–F9 · la construcción, de la base al dossier** — 10 entradas.
