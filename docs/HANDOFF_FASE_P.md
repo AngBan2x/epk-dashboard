@@ -33,7 +33,7 @@
 
 | Fase | Estado | Tema | Queda por hacer |
 |------|--------|------|-----------------|
-| P17 | implementada | Catálogo público seguro (JSON-LD, `/api/search`, `user_id`) | **verificación en producción + release** |
+| P17 | completada | Catálogo público seguro (JSON-LD, `/api/search`, `user_id`) | **—** (verificación en producción + release v17.0.0 hecha en `9bf6293`) |
 | P18 | completada | Sesión caduca, se suspende y se degrada | — |
 | P19 | implementada | Cabeceras de seguridad y CSP | — |
 | P20 | completada | Soft delete + purga (nada se borra sin pedirlo) | — |
@@ -117,12 +117,12 @@ Ordenados por dependencia, no por número.
 | # | Tarea | Estado | Commit | Evidencia |
 |---|-------|--------|--------|-----------|
 | P17.1–P17.8 | Catálogo público seguro (8 tareas) | ✅ hecha | `974d8d1` | tests verdes |
-| P17.9 | Verificación en producción | ⬜ pendiente | — | ejecutar E2E contra `PLAYWRIGHT_BASE_URL=https://epk-dashboard.vercel.app` |
-| P17.10 | Release de la fase | ⬜ pendiente | — | `gh release create` + notas |
+| P17.9 | Verificación en producción | ✅ hecha | `9bf6293` | E2E contra `https://epk-dashboard.vercel.app`, 7 fugas de seguridad cerradas |
+| P17.10 | Release de la fase | ✅ hecha | `9bf6293` | `v17.0.0` publicada |
 | P21.4 | Deploy por tags | ⬜ pendiente | — | restaurar pipeline de tags en Vercel |
 | HANDOFF_FASE_P.md | Reescribir este documento | ✅ hecha (esta sesión) | — | este commit |
 
-**P17 (en curso):** el código está implementado en `974d8d1`; falta la verificación en producción (matriz + funcional + headed + screenshots contra `https://epk-dashboard.vercel.app`) y el release. Hasta que ambas estén hechas, la fase no se da por cerrada.
+**P17 (cerrada):** el código estaba implementado en `974d8d1`; la verificación en producción y el release v17.0.0 se hicieron en `9bf6293` (7 fugas de seguridad verificadas contra `https://epk-dashboard.vercel.app`).
 
 **P21 (completada con deuda):** la CI ya se ejecuciones verdes (antes: 0 en todo el historial) y el deploy a producción se restauró tras 13 días roto (`engines.node`). Quedan P21.1 (gate único `pnpm gate`), P21.4 (deploy por tags), P21.5 (`scripts/danger/` con `--apply` obligatorio, ya en `d1c2088`) y P21.8 (migración de una ruta a `getTursoClientSync()`).
 
