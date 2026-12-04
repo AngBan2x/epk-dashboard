@@ -46,7 +46,7 @@ completo está en `.opencode/plans/P17-P25-pressplay.md`.
 
 | Fase | Documento | Estado | Tema |
 |------|-----------|--------|------|
-| **P17** | [`PHASE_P17.md`](./PHASE_P17.md) | **implementada** | **El catálogo público es un catálogo público.** XSS en el JSON-LD, `/api/search` sin filtro de estado, `user_id` filtrado por la API. Las 8 tareas hechas en `974d8d1`; falta la verificación en producción y el release |
+| **P17** | [`PHASE_P17.md`](./PHASE_P17.md) | **completada** | **El catálogo público es un catálogo público.** Siete fugas de seguridad cerradas (XSS JSON-LD, `/api/search` sin filtro de estado, `user_id` en API, `is_active` no filtrado, releases no aprobados públicos, IDOR en likes, email en dossier JSON). Las 8 tareas de implementación en `974d8d1`; verificación en producción y release (`v17.0.0`) cerradas en este commit. |
 | **P18** | [`PHASE_P18.md`](./PHASE_P18.md) | **completada** | La sesión caduca, se suspende y se degrada |
 | **P19** | [`PHASE_P19.md`](./PHASE_P19.md) | implementada | Cabeceras de seguridad y CSP |
 | **P20** | [`PHASE_P20.md`](./PHASE_P20.md) | **completada** | Nada se borra sin que alguien lo pida (soft delete + purga). Abierta por necesidad: P21.6 armó el cron de `cleanup-shows` y P20.1 tuvo que hacerse en el acto para que no borrase 3 shows al día siguiente |

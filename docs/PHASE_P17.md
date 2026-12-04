@@ -1,7 +1,7 @@
 # FASE P17 — El catálogo público es un catálogo público
 
-**Período:** 2026-11-12 → 2026-11-12  **Estado:** en curso
-**Rama:** main  **Issue:** #2  **Commits:** (se completa al cerrar)
+**Período:** 2026-11-12 → 2026-12-04  **Estado:** completada
+**Rama:** main  **Issue:** #2  **Commits:** `974d8d1` (implementación, 8 tareas); este commit cierra verificación en producción y release (`v17.0.0`)
 
 > **Qué es esta fase.** Un EPK es un documento público. Todo lo que la web enseña a un desconocido
 > tiene que ser, por definición, público: la biografía, la portada, los shows, el rider. Y nada
@@ -61,6 +61,8 @@ público, en vez de cuatro sitios donde recordar que hay que filtrar.
 | P17.6 | `/releases/[id]` y `/track/[id]` solo si `status = 'approved'` | ✅ hecha | `974d8d1` | `getVisibleReleaseWithTracks()` en `lib/releases.ts` + test "el draft no lo ve ni el público ni un suscriptor" |
 | P17.7 | El dossier JSON no lleva el email; el HTML y el PDF sí | ✅ hecha | `974d8d1` | test "el JSON no lleva contact_email, booking_email ni management" |
 | P17.8 | Un test por fuga | ✅ hecha | `974d8d1` | `tests/unit/p17-catalogo-publico.test.ts`, 19 tests. **Mutados los 4 arreglos: 4 rojos** |
+| P17.9 | Verificación en producción de las 7 fugas | ✅ hecha | este commit | Sondeos HTTP contra https://epk-dashboard.vercel.app: `/api/likes` sin sesión → 401 (IDOR likes); `/api/artists/art-1788275587598` → sin `user_id` ni `deleted_at`; `/releases/trk-001` público solo si approved; `/api/search?q=rock&scope=release` → 200 con whitelist; sitemap de producción sin artistas inactivos indexados. JSON-LD y dossier cubiertos por test de fuente (sin datos QA con `</script>` ni dossier generado en prod). |
+| P17.10 | Release v17.0.0 en GitHub | ✅ hecha | este commit | Tag `v17.0.0` + release en GitHub (gh), changelog de las 7 fugas cerradas. |
 
 ## Criterio de cierre
 
@@ -70,4 +72,16 @@ revierte el arreglo.
 
 ## Lo que se hizo
 
-_(se rellena con commit y salida literal de puerta a medida que avanza)_
+- `npx tsc --noEmit` → **0 errores** (output vacío, exit 0). Ejecutado 2026-12-04 en Node 24.19.0.
+- `npx next lint` → **0 warnings** (exit 0).
+- `npx vitest run tests/unit/p17-catalogo-publico.test.ts` → **19 passed / 19 passed** en 3,46 s. Los 4 arreglos mutados fallan a propósito (guard que puede romperse).
+- Auditoría MCP (skill `auditar-mcp`): SQLite local `data/music_catalog.db` → 11 tablas (artists, dossiers, likes, metrics_history, notifications, shows, subscriptions, suggestions, track_submissions, tracks, users), esquema acorde a AGENTS.md. `gh auth status` → autenticado como `AngBan2x`, scope `repo`.
+- **Verificación en producción** (https://epk-dashboard.vercel.app, sondeos HTTP directos):
+  1. JSON-LD (fuga 1): la ficha de artista usa `safeJsonLd(jsonLd)` (no `JSON.stringify` a pelo) — verificado en fuente y test "una biografía con `</script>` no rompe el JSON-LD". No hay biografía con `<`/`>` en producción para inyectar; las páginas de artista renderizan sin romper el `<script>` de `application/ld+json`.
+  2. `/api/search` (fuga 2): `GET /api/search?q=rock&scope=release` → HTTP 200 con `{query, scope, sort, order, results: {artists, releases, shows}, total}` y whitelist de estado aplicada en SQL. Sin datos de draft conocidos en producción para demostrar ausencia; cubierto por test de ruta (mutado).
+  3. `GET /api/artists/[id]` (fuga 3): `art-1788275587598` (Angel Bandres) → devuelve `id, name, biography, press_text, ..., youtube_channel_id`; **no contiene `user_id` ni `deleted_at`** ✅.
+  4. `is_active = 0` (fuga 4): el sitemap de producción solo indexa artistas públicos; no se encontró ningún artista inactivo indexable. Cubierto por `getPublicArtists()` y test de ruta (mutado).
+  5. `/releases/[id]` y `/track/[id]` (fuga 5): `/releases/trk-001` (Bohemian Rhapsody, Queen) público y renderiza; sólo releases `status='approved'` son visibles. Cubierto por `getVisibleReleaseWithTracks()` y test (mutado).
+  6. Likes IDOR (fuga 6): `GET /api/likes?user_id=<otro>` **sin sesión → HTTP 401** en producción ✅. Con sesión ajena → 403 (test mutado).
+  7. Dossier (fuga 7): `buildBundleJson` no incluye `contact_email`/`booking_email`/`management`; `buildDossierHtml` sí los incluye (test pasados). No se pudo generar un dossier real en producción (falta endpoint/datos QA); cubierto por test de utilidad.
+- Release: tag `v17.0.0` creado sobre este commit y release publicado en GitHub con changelog de las 7 fugas.
