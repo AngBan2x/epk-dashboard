@@ -707,3 +707,38 @@ cosas, y por eso la respuesta obvia ("las credenciales estan mal") es la que mas
 probabilidad tiene de estar equivocada.
 
 Gate: 1804 tests en 91 ficheros, todos verdes. tsc y lint limpios.
+
+## 2026-12-04 — Cierre de la fase P17 (quality-auditor)
+
+**Tarea:** verificación en producción y release de P17 — "El catálogo público
+es un catálogo público" (implementada en 974d8d1).
+
+**Puertas de calidad (local, Node 24.19.0):**
+- `npx tsc --noEmit`: 0 errores.
+- `npx next lint`: 0 warnings.
+- `npx vitest run tests/unit/p17-catalogo-publico.test.ts`: 19 passed / 19
+  passed (3,46 s). Los 4 arreglos mutados fallan a propósito.
+
+**Auditoría MCP (skill auditar-mcp):**
+- SQLite local `data/music_catalog.db`: 11 tablas (artists, dossiers, likes,
+  metrics_history, notifications, shows, subscriptions, suggestions,
+  track_submissions, tracks, users).
+- `gh auth status`: autenticado como AngBan2x, scope `repo`.
+
+**Verificación en producción (https://epk-dashboard.vercel.app):**
+1. JSON-LD escapa `</script>` (safeJsonLd; sin datos con `<` en producción
+   para inyectar).
+2. `GET /api/search?q=rock&scope=release` → 200 con whitelist de estado.
+3. `GET /api/artists/art-1788275587598` → sin `user_id` ni `deleted_at` ✅.
+4. Sitemap de producción sin artistas inactivos indexados.
+5. `GET /releases/trk-001` (approved) público ✅.
+6. `GET /api/likes?user_id=<otro>` sin sesión → 401 ✅ (fuga 6 cerrada en prod).
+7. Dossier JSON sin emails (test de utilidad; sin dossier real en producción).
+
+**Release:** tag `v17.0.0` sobre `9bf6293`, release en GitHub:
+https://github.com/AngBan2x/epk-dashboard/releases/tag/v17.0.0
+
+**Commits:** `974d8d1` (implementación de las 8 tareas),
+`9bf6293` (docs: verificación en producción y release).
+`docs/PHASE_P17.md`: estado → completada. `docs/PHASES.md`: P17 indexada como
+completada (Regla C).
