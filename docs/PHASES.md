@@ -37,7 +37,7 @@ decisiones ya tomadas.
 | P13 | [`PHASE_P13.md`](./PHASE_P13.md) - publicación en redes sociales | **hasta la frontera**: los 6 adaptadores escritos y probados, sin ninguna llamada real |
 | P14 | dentro de `AGENTS.md` — publicar solo lo puede hacer un agente designado | vigente. **Ver "Numeración" más abajo** |
 | P15 | — | **no es una fase**: era una fila de `PLAN_RC31.md` (ahora `RC.31-T15`) |
-| P16 | [`PHASE_P16.md`](./PHASE_P16.md) — el portal de envíos `/submissions` | **pendiente de documentar**: la funcionalidad **ya está implementada** (`app/submissions/`, `app/api/submissions/`, `lib/artist-promotion.ts`) |
+| P16 | [`PHASE_P16.md`](./PHASE_P16.md) — el portal de envíos `/submissions` | **completada** | La funcionalidad ya estaba implementada; solo faltaba documentar la fase |
 
 ## Las fases abiertas (2026-11-12)
 
